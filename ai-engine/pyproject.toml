@@ -1,0 +1,31 @@
+[project]
+name = "watershediq-ai-engine"
+version = "1.0.0"
+description = "WatershedIQ AI engine — BYOK LLM sidecar with tool-use orchestration"
+license = "GPL-3.0-only"
+requires-python = ">=3.12"
+authors = [
+    { name = "Chris Lyons" },
+]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.28",
+    "anthropic>=0.40",
+    "openai>=1.50",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "structlog>=24.4",
+    "orjson>=3.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

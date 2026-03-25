@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+*.egg
+
+# Node
+node_modules/
+webapp/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+
+# Type checking
+.mypy_cache/
+
+# Build artifacts
+*.so
+*.dylib
+
+# AI dev infrastructure — reference manually, do not auto-index
+# ai-dev/ is committed to version control but excluded from AI auto-scanning.
+# Remove the comment below only if you want to fully exclude it from git as well.
+# ai-dev/

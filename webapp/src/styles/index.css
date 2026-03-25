@@ -1,0 +1,406 @@
+/* WatershedIQ — Global Styles */
+
+:root {
+  --sidebar-width: 320px;
+  --header-height: 48px;
+  --panel-bg: #1a1a2e;
+  --panel-border: #2a2a4a;
+  --accent: #00d4ff;
+  --accent-hover: #33ddff;
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0b0;
+  --danger: #ff4444;
+  --success: #44ff88;
+  --warning: #ffaa00;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a1a;
+  color: var(--text-primary);
+}
+
+/* ── Layout ──────────────────────────────────────────────────────── */
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--panel-border);
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── Map Panel ───────────────────────────────────────────────────── */
+
+.map-container {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.map-container canvas {
+  outline: none;
+}
+
+/* ── 3D Terrain Panel ────────────────────────────────────────────── */
+
+.terrain-panel {
+  position: relative;
+  background: #0d0d1a;
+  border-left: 1px solid var(--panel-border);
+  overflow: hidden;
+}
+
+.terrain-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.terrain-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-align: center;
+  padding: 24px;
+}
+
+/* ── Control Panel (left sidebar overlay) ────────────────────────── */
+
+.control-panel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 300px;
+  max-height: calc(100vh - var(--header-height) - 24px);
+  background: rgba(26, 26, 46, 0.95);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow-y: auto;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+
+.control-section {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.control-section:last-child {
+  border-bottom: none;
+}
+
+.control-section h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* ── Search Bar ──────────────────────────────────────────────────── */
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+  border-color: var(--accent);
+}
+
+.search-bar button {
+  padding: 8px 16px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-bar button:hover {
+  background: var(--accent-hover);
+}
+
+.search-bar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Info Cards ──────────────────────────────────────────────────── */
+
+.info-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.info-card .label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-card .value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.info-card .unit {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+/* ── Gage Popup ──────────────────────────────────────────────────── */
+
+.gage-popup {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 200px;
+  color: var(--text-primary);
+}
+
+.gage-popup h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.gage-popup .stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 3px 0;
+}
+
+.gage-popup .stat-row .stat-label {
+  color: var(--text-secondary);
+}
+
+/* ── AI Chat Panel ───────────────────────────────────────────────── */
+
+.ai-panel {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  width: 380px;
+  max-height: 400px;
+  background: rgba(26, 26, 46, 0.95);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+
+.ai-panel-header {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-panel-header h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-message {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.ai-message.user {
+  background: rgba(0, 212, 255, 0.1);
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.ai-message.assistant {
+  background: rgba(255, 255, 255, 0.04);
+  align-self: flex-start;
+  max-width: 85%;
+}
+
+.ai-input {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.ai-input input {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.ai-input input:focus {
+  border-color: var(--accent);
+}
+
+.ai-input button {
+  padding: 8px 14px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── Status Bar ──────────────────────────────────────────────────── */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.status-dot.disconnected {
+  background: var(--danger);
+}
+
+/* ── Loading / Error ─────────────────────────────────────────────── */
+
+.loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(26, 26, 46, 0.9);
+  padding: 16px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  font-size: 13px;
+  z-index: 20;
+}
+
+.error-toast {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(255, 68, 68, 0.9);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  z-index: 20;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Panel Resize Handle ─────────────────────────────────────────── */
+
+[data-panel-group-direction="horizontal"] > [data-resize-handle] {
+  width: 4px;
+  background: var(--panel-border);
+  transition: background 0.2s;
+}
+
+[data-panel-group-direction="horizontal"] > [data-resize-handle]:hover {
+  background: var(--accent);
+}

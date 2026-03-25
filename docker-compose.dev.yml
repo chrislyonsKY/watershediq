@@ -1,0 +1,34 @@
+# Development overrides — run data stores only, app code runs locally.
+# Usage: docker compose -f docker-compose.dev.yml up -d
+
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    platform: linux/amd64
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=watershediq
+      - POSTGRES_PASSWORD=watershediq
+      - POSTGRES_DB=watershediq
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U watershediq"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata-dev:

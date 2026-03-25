@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-lint-test:
+    name: API — lint + test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: watershediq
+          POSTGRES_PASSWORD: watershediq
+          POSTGRES_DB: watershediq_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U watershediq"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install API dependencies
+        working-directory: api
+        run: uv sync --all-extras
+
+      - name: Lint (ruff)
+        working-directory: api
+        run: uv run ruff check src/
+
+      - name: Format check (ruff)
+        working-directory: api
+        run: uv run ruff format --check src/
+
+      - name: Type check (mypy)
+        working-directory: api
+        run: uv run mypy src/
+
+      - name: Test (pytest)
+        working-directory: api
+        env:
+          DATABASE_URL: postgresql+asyncpg://watershediq:watershediq@localhost:5432/watershediq_test
+          REDIS_URL: redis://localhost:6379/0
+        run: uv run pytest --cov=watershediq --cov-report=xml
+
+  webapp-lint:
+    name: Webapp — lint + typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+
+      - name: Install dependencies
+        working-directory: webapp
+        run: npm ci
+
+      - name: Lint
+        working-directory: webapp
+        run: npm run lint
+
+      - name: Type check
+        working-directory: webapp
+        run: npm run typecheck
